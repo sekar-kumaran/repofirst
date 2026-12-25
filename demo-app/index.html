@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A tiny shop for ReproFirst browser reproduction tests." />
+    <title>Repro Shop</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./">Repro Shop</a>
+      <span class="header-note">A sample store for browser testing</span>
+    </header>
+
+    <main>
+      <section class="login-panel panel" aria-labelledby="login-heading">
+        <div>
+          <p class="eyebrow">CUSTOMER ACCOUNT</p>
+          <h1 id="login-heading">Sign in</h1>
+          <p class="muted">Use your shop account to continue.</p>
+        </div>
+        <form id="login-form" class="login-form">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="username" data-testid="login-email" required />
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" data-testid="login-password" required />
+          <button type="submit" data-testid="login-submit">Sign in</button>
+          <p id="login-message" class="feedback" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <div class="shop-layout">
+        <section aria-labelledby="products-heading">
+          <div class="section-heading">
+            <div><p class="eyebrow">THOUGHTFUL EVERYDAY GOODS</p><h2 id="products-heading">Shop the collection</h2></div>
+          </div>
+          <div class="product-grid">
+            <article class="product-card panel">
+              <div class="product-art art-mug" aria-hidden="true">☕</div>
+              <p class="product-category">Kitchen</p>
+              <h3>Morning Mug</h3>
+              <p class="product-description">A handmade ceramic mug for slow mornings.</p>
+              <div class="product-footer"><strong>$12.00</strong><button type="button" data-testid="add-mug">Add to cart</button></div>
+            </article>
+            <article class="product-card panel">
+              <div class="product-art art-tote" aria-hidden="true">▱</div>
+              <p class="product-category">Accessories</p>
+              <h3>Market Tote</h3>
+              <p class="product-description">A sturdy cotton tote for everyday errands.</p>
+              <div class="product-footer"><strong>$18.00</strong><button type="button" data-testid="add-tote">Add to cart</button></div>
+            </article>
+            <article class="product-card panel">
+              <div class="product-art art-notebook" aria-hidden="true">▤</div>
+              <p class="product-category">Stationery</p>
+              <h3>Field Notebook</h3>
+              <p class="product-description">A pocket notebook for plans and ideas.</p>
+              <div class="product-footer"><strong>$8.00</strong><button type="button" data-testid="add-notebook">Add to cart</button></div>
+            </article>
+          </div>
+        </section>
+
+        <aside class="cart panel" aria-labelledby="cart-heading">
+          <div class="cart-heading">
+            <div><p class="eyebrow">YOUR ORDER</p><h2 id="cart-heading">Shopping cart</h2></div>
+            <span id="cart-count" class="cart-count" data-testid="cart-count">0</span>
+          </div>
+          <ul id="cart-items" class="cart-items" aria-live="polite"></ul>
+          <p id="empty-cart" class="empty-cart">Your cart is waiting for something lovely.</p>
+          <div class="cart-total"><span>Subtotal</span><strong id="cart-subtotal" data-testid="cart-subtotal">$0.00</strong></div>
+          <button id="checkout-button" class="checkout-button" type="button" data-testid="checkout-button" disabled>Continue to checkout</button>
+          <p id="checkout-message" class="feedback" aria-live="polite"></p>
+        </aside>
+      </div>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

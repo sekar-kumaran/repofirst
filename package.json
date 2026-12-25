@@ -1,0 +1,32 @@
+{
+  "name": "reprofirst",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ReproFirst — AI-assisted bug tracking and safe Playwright reproduction workspace",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "node -e \"const { spawn } = require('node:child_process'); const tasks = [['server', 'npm', ['run', 'dev:server']], ['client', 'npm', ['run', 'dev:client']], ['demo', 'npm', ['run', 'dev:demo']]]; const procs = tasks.map(([name, cmd, args]) => { const p = spawn(cmd, args, { stdio: 'inherit', shell: process.platform === 'win32' }); p.on('exit', (code) => { if (code && code !== 0) process.exitCode = code; }); return p; }); const stop = () => procs.forEach((p) => p.kill('SIGINT')); process.on('SIGINT', stop); process.on('SIGTERM', stop);\"",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "dev:demo": "npx --yes http-server demo-app -p 4173 -c-1 --silent",
+    "build": "npm run build --prefix client",
+    "test": "npm run test:server && npm run test:client",
+    "test:server": "npm test --prefix server",
+    "test:client": "npm test --prefix client",
+    "test:ai-eval": "node --test server/test/ai.safety.test.js server/test/ai.eval.test.js",
+    "test:e2e": "npx playwright test --config e2e/playwright.config.js",
+    "lint": "eslint server/src client/src demo-app",
+    "lint:fix": "eslint --fix server/src client/src demo-app",
+    "seed": "node server/src/scripts/seed.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1"
+  }
+}

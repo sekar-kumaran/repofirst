@@ -1,0 +1,34 @@
+# Dependencies & build output
+node_modules
+**/node_modules
+dist
+**/dist
+coverage
+**/coverage
+
+# Version control & editor metadata
+.git
+.gitignore
+.github
+.vscode
+.idea
+.code0
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Runtime artifacts & test output
+server/screenshots
+**/screenshots
+playwright-report
+test-results
+e2e
+*.log
+npm-debug.log*
+
+# Docs & planning files not needed inside images
+docs
+tasks
+*.md
